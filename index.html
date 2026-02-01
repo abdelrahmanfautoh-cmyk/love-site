@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حب عبودي ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: radial-gradient(#111, #000);
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        /* طبقة القلوب */
+        
+        #heartsLayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container {
+            padding: 30px;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .question {
+            font-size: 26px;
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 12px 25px;
+            font-size: 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .yes {
+            background: #ff4d6d;
+            color: white;
+        }
+        
+        .no {
+            background: #555;
+            color: white;
+            position: relative;
+        }
+        
+        #msg {
+            position: fixed;
+            background: #ff4d6d;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 16px;
+            display: none;
+            box-shadow: 0 0 15px #ff4d6d;
+            z-index: 999;
+        }
+        
+        #result {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1.2s;
+        }
+        
+        img {
+            width: 300px;
+            max-width: 90%;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 0 25px #ff4d6d;
+        }
+        
+        .heartText {
+            font-size: 70px;
+            color: #ff4d6d;
+            margin: 20px 0;
+        }
+        
+        .text {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+        /* قلوب ساقطة */
+        
+        .falling-heart {
+            position: absolute;
+            top: -30px;
+            animation: fall linear forwards;
+            opacity: 0.9;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(120vh);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .shake {
+            animation: shake 0.3s;
+        }
+        
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-5px);
+            }
+            50% {
+                transform: translateX(5px);
+            }
+            75% {
+                transform: translateX(-5px);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="heartsLayer"></div>
+
+    <div class="container">
+        <div class="question">انتي واثقه اني بحبك؟</div>
+        <div class="question">واثقه اني هتجوزك بإذن الله؟</div>
+
+        <button class="yes" onclick="yesAnswer()">أه ❤️</button>
+        <button class="no" id="noBtn">لأ 🙈</button>
+
+        <div id="result">
+            <div class="text" id="text"></div>
+
+            <img src="image.jpeg" alt="حبنا ❤️">
+
+            <div class="heartText">❤️ A + J ❤️</div>
+
+            <div class="text">
+                شكراً يمراتي يا أم العيال 😂❤️
+            </div>
+        </div>
+    </div>
+
+    <div id="msg">🚫 ممنوع النكد… الواد بيحبك والله 😂❤️</div>
+
+    <script>
+        let heartsTimer = null;
+
+        function yesAnswer() {
+            document.getElementById("result").style.display = "block";
+            document.getElementById("text").innerHTML =
+                "انا عمري ما حبيت قدك يا ست البنات ❤️<br>" +
+                "ويارب تفضلي جنبي على طول وعمري ما أبعد عنك 💍<br>" +
+                "وهفضل طول عمري الداعم الأول في أي قرار 🫶<br>" +
+                "وخليكي واثقة إني بخاف عليكي ومليش غيرك 💖<br>" +
+                "انتي نور عيني وحياتي ✨<br>" +
+                "وهعمل أي حاجة عشان نكون سوا ومتبعيديش عني أبداً 🤍<br>" +
+                "ينور عيني حبيبك ونور عينك عبودي 😘";
+
+            if (!heartsTimer) {
+                heartsTimer = setInterval(createHeart, 400);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "falling-heart";
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "%";
+            heart.style.fontSize = (14 + Math.random() * 24) + "px";
+            heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+            document.getElementById("heartsLayer").appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        /* زر لأ */
+        const noBtn = document.getElementById("noBtn");
+        const msg = document.getElementById("msg");
+
+        noBtn.addEventListener("mouseover", () => {
+            noBtn.classList.add("shake");
+            setTimeout(() => noBtn.classList.remove("shake"), 300);
+
+            msg.style.display = "block";
+            msg.style.left = (noBtn.offsetLeft + 20) + "px";
+            msg.style.top = (noBtn.offsetTop - 50) + "px";
+
+            noBtn.style.position = "absolute";
+            noBtn.style.left = Math.random() * 80 + "%";
+            noBtn.style.top = Math.random() * 80 + "%";
+
+            setTimeout(() => msg.style.display = "none", 1500);
+        });
+    </script>
+
+</body>
+
+</html>
